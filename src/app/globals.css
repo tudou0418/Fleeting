@@ -1,0 +1,410 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === 主题变量 === */
+/* 默认（深色主题） */
+:root {
+  --theme-bg: #0a0a0a;
+  --theme-card: #171717;
+  --theme-input: #000000;
+  --theme-nav: #171717;
+  --theme-border: #262626;
+  --theme-border-light: #333333;
+  --theme-text: #e5e5e5;
+  --theme-text-sec: #a3a3a3;
+  --theme-text-muted: #737373;
+  --theme-overlay: rgba(10, 10, 10, 0.9);
+  --theme-accent: #ef4444;
+  --theme-accent-hover: #dc2626;
+  --theme-empty: #262626;
+  --theme-empty-border: #333333;
+  --crack-stroke: rgba(255, 255, 255, 0.25);
+}
+
+/* 明亮主题 */
+[data-theme="light"] {
+  --theme-bg: #f8fafc;
+  --theme-card: #ffffff;
+  --theme-input: #f1f5f9;
+  --theme-nav: #ffffff;
+  --theme-border: #e2e8f0;
+  --theme-border-light: #cbd5e1;
+  --theme-text: #1e293b;
+  --theme-text-sec: #475569;
+  --theme-text-muted: #64748b;
+  --theme-overlay: rgba(248, 250, 252, 0.95);
+  --theme-accent: #dc2626;
+  --theme-accent-hover: #b91c1c;
+  --theme-empty: #e2e8f0;
+  --theme-empty-border: #cbd5e1;
+  --crack-stroke: rgba(0, 0, 0, 0.15);
+}
+
+/* 主题基础样式 */
+body {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+  /* iOS 安全区域：避免刘海/底部横条遮挡内容 */
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  /* 禁止 iOS WebView 弹性回弹 */
+  overscroll-behavior: none;
+}
+
+/* 主题感知的通用类 */
+.theme-bg { background-color: var(--theme-bg); }
+.theme-card { background-color: var(--theme-card); }
+.theme-input { background-color: var(--theme-input); }
+.theme-nav { background-color: var(--theme-nav); }
+.theme-border { border-color: var(--theme-border); }
+.theme-text { color: var(--theme-text); }
+.theme-text-sec { color: var(--theme-text-sec); }
+.theme-text-muted { color: var(--theme-text-muted); }
+.theme-empty { color: var(--theme-text-muted); }
+
+/* 卡片样式 */
+.card-bg {
+  background-color: var(--theme-card);
+  border-color: var(--theme-border);
+}
+
+/* 输入框样式 */
+.input-bg {
+  background-color: var(--theme-input);
+  border-color: var(--theme-border);
+  color: var(--theme-text);
+}
+
+.input-bg::placeholder {
+  color: var(--theme-text-muted);
+}
+
+/* 空状态样式 */
+.empty-state {
+  background-color: var(--theme-empty);
+  border-color: var(--theme-empty-border);
+  color: var(--theme-text-muted);
+}
+
+/* 分隔线 */
+.divider {
+  border-color: var(--theme-border);
+}
+
+@keyframes fade-in-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bounce-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-bounce-in {
+  animation: bounce-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pulse-border {
+  0% {
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+  50% {
+    border-color: rgba(239, 68, 68, 0.8);
+  }
+  100% {
+    border-color: rgba(239, 68, 68, 0.3);
+  }
+}
+
+.animate-pulse-border {
+  animation: pulse-border 0.3s ease-in-out;
+}
+
+@keyframes ghostFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes flameWiggle {
+  0% {
+    transform: rotate(-1.5deg) scaleX(1);
+  }
+  100% {
+    transform: rotate(1.5deg) scaleX(0.97);
+  }
+}
+
+@keyframes catBreathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.02) scaleX(0.99); }
+}
+
+@keyframes catPurr {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(0.6px); }
+}
+
+@keyframes tailWagFast {
+  0% { transform: rotate(-12deg); }
+  100% { transform: rotate(12deg); }
+}
+
+@keyframes tailWagSlow {
+  0% { transform: rotate(-4deg); }
+  100% { transform: rotate(4deg); }
+}
+
+@keyframes tailDroop {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(-3deg); }
+}
+
+@keyframes dogPant {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.015) scaleX(0.995); }
+}
+
+@keyframes numberPulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(var(--pulse-scale, 1.08)); opacity: 0.85; }
+}
+
+@keyframes celebrateParticle {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-80px) rotate(720deg) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes celebrateFade {
+  0% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.animate-celebrate-particle {
+  animation: celebrateParticle 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.animate-celebrate-fade {
+  animation: celebrateFade 2s ease-out forwards;
+}
+
+/* === 玻璃碎裂效果 === */
+
+/* 裂纹碎片：从中心向外飞散 */
+@keyframes shardFly1 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-18px, -12px) rotate(-8deg);
+  }
+}
+@keyframes shardFly2 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(22px, -8px) rotate(6deg);
+  }
+}
+@keyframes shardFly3 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-14px, 16px) rotate(-4deg);
+  }
+}
+@keyframes shardFly4 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(16px, 14px) rotate(10deg);
+  }
+}
+@keyframes shardFly5 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-6px, -20px) rotate(-12deg);
+  }
+}
+@keyframes shardFly6 {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, 18px) rotate(7deg);
+  }
+}
+
+/* 碎裂碎片容器 */
+.glass-shard {
+  position: absolute;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  /* 延迟期间保持 from 状态（opacity:0），动画结束后保持 to 状态 */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* 明亮主题：碎片用深色系 */
+[data-theme="light"] .glass-shard {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.04) 0%,
+    rgba(0, 0, 0, 0.01) 50%,
+    rgba(0, 0, 0, 0.03) 100%
+  );
+  border-color: rgba(0, 0, 0, 0.06);
+}
+
+.glass-shard-1 {
+  clip-path: polygon(5% 0%, 45% 0%, 35% 40%, 0% 30%);
+  animation: shardFly1 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+}
+.glass-shard-2 {
+  clip-path: polygon(45% 0%, 85% 0%, 70% 35%, 55% 45%, 35% 40%);
+  animation: shardFly2 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.05s both;
+}
+.glass-shard-3 {
+  clip-path: polygon(85% 0%, 100% 0%, 100% 40%, 70% 35%);
+  animation: shardFly3 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+}
+.glass-shard-4 {
+  clip-path: polygon(0% 30%, 35% 40%, 25% 75%, 0% 70%);
+  animation: shardFly4 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.08s both;
+}
+.glass-shard-5 {
+  clip-path: polygon(35% 40%, 55% 45%, 60% 80%, 25% 75%);
+  animation: shardFly5 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.12s both;
+}
+.glass-shard-6 {
+  clip-path: polygon(70% 35%, 100% 40%, 100% 75%, 60% 80%, 55% 45%);
+  animation: shardFly6 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.04s both;
+}
+.glass-shard-7 {
+  clip-path: polygon(0% 70%, 25% 75%, 30% 100%, 0% 100%);
+  animation: shardFly3 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.15s both;
+}
+.glass-shard-8 {
+  clip-path: polygon(25% 75%, 60% 80%, 65% 100%, 30% 100%);
+  animation: shardFly1 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.1s both;
+}
+.glass-shard-9 {
+  clip-path: polygon(60% 80%, 100% 75%, 100% 100%, 65% 100%);
+  animation: shardFly2 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.07s both;
+}
+
+/* 碎裂裂纹线 */
+@keyframes crackAppear {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 200;
+  }
+  30% {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+  80% {
+    opacity: 0.5;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 裂纹 SVG 容器 */
+.crack-svg line {
+  opacity: 0;
+}
+
+/* 浮动文案入场动画 */
+@keyframes floatIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-float-in {
+  animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+
+/* 浮动文案轻微呼吸（仅作用于容器，不干扰 floatIn 的 transform） */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3s ease-in-out 1s infinite;
+}
